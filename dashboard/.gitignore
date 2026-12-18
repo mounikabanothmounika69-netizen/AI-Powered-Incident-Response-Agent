@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Secret files
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local incident data
+incidents.csv
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
