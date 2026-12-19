@@ -1,0 +1,14 @@
+
+{
+    "incident_id": "INC002",
+    "service": "Payment Service",
+    "problem": "Database connection timeout",
+    "ai_suggested_cause": "Possible database overload or connection pool exhaustion",
+    "confirmed_root_cause": "",
+    "resolution": "",
+    "runbook": "",
+    "status": "Investigating",
+    "engineer_feedback": "",
+    "actual_outcome": "",
+    "resolution_effective": ""
+}
