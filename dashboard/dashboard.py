@@ -11,7 +11,6 @@ st.set_page_config(
 
 st.title("🛡️ AI-Powered Incident Response Agent")
 st.subheader("Cybersecurity Monitoring Dashboard")
-
 st.divider()
 
 # Incident detection rules
@@ -50,9 +49,7 @@ log = st.text_area(
 )
 
 if st.button("Analyze Incident"):
-
     if log.strip():
-
         detected_incident = None
 
         for incident_name, details in INCIDENTS.items():
@@ -61,7 +58,6 @@ if st.button("Analyze Incident"):
                 break
 
         if detected_incident:
-
             details = INCIDENTS[detected_incident]
 
             st.error("🚨 Security Incident Detected!")
@@ -84,7 +80,6 @@ if st.button("Analyze Incident"):
             st.subheader("Recommended Response")
             st.info(details["recommendation"])
 
-            # Save incident report
             report = {
                 "Date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "Incident": detected_incident,
@@ -94,18 +89,12 @@ if st.button("Analyze Incident"):
                 "Recommendation": details["recommendation"]
             }
 
-            file_path = os.path.join(
-                os.getcwd(), "incidents.csv"
-            )
-
+            file_path = os.path.join(os.getcwd(), "incidents.csv")
             new_df = pd.DataFrame([report])
 
             if os.path.exists(file_path):
                 new_df.to_csv(
-                    file_path,
-                    mode="a",
-                    header=False,
-                    index=False
+                    file_path, mode="a", header=False, index=False
                 )
             else:
                 new_df.to_csv(file_path, index=False)
@@ -127,9 +116,7 @@ st.header("📊 Incident Reports")
 file_path = os.path.join(os.getcwd(), "incidents.csv")
 
 if os.path.exists(file_path):
-
     df = pd.read_csv(file_path)
-
     st.dataframe(df, use_container_width=True)
 
     col1, col2, col3 = st.columns(3)
@@ -138,16 +125,10 @@ if os.path.exists(file_path):
         st.metric("Total Incidents", len(df))
 
     with col2:
-        st.metric(
-            "Critical Incidents",
-            len(df[df["Severity"] == "Critical"])
-        )
+        st.metric("Critical Incidents", len(df[df["Severity"] == "Critical"]))
 
     with col3:
-        st.metric(
-            "High Risk Incidents",
-            len(df[df["Severity"] == "High"])
-        )
+        st.metric("High Risk Incidents", len(df[df["Severity"] == "High"]))
 
     csv = df.to_csv(index=False).encode("utf-8")
 
@@ -157,6 +138,5 @@ if os.path.exists(file_path):
         file_name="incident_reports.csv",
         mime="text/csv"
     )
-
 else:
     st.info("No incident reports available yet.")
