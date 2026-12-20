@@ -3,7 +3,6 @@ import streamlit as st
 from detection.detector import detect_incidents
 from analysis.analyzer import analyze_incidents
 from response.responder import recommend_response
-from database.db import save_incident
 
 st.set_page_config(
     page_title="AI Incident Response Agent",
@@ -60,9 +59,7 @@ if st.button("Analyze Incident"):
             st.subheader("Recommended Response")
             st.info(recommendation)
 
-            save_incident(log, analysis, recommendation)
-
-            st.success("Incident saved successfully!")
+            st.success("Incident analysis completed successfully!")
 
         else:
             st.success("No known security incident detected.")
